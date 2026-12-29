@@ -1,0 +1,15 @@
+NOTICE
+
+مدارات القرآن — Madarat Al-Quran
+Android build of the original web application «مدارات» by «منصة أبو عبد الله».
+
+- Original app, concept and design: منصة أبو عبد الله (original author).
+- Android version, Capacitor packaging, offline data bundling, mobile UI work,
+  build and release pipeline: المهندس/ عبدالرحمن احمد شعبان.
+
+The application name «مدارات القرآن», the credit line in the home screen and the
+«عن التطبيق» screen keep both names as shown above. Do not remove the original
+author's credit.
+
+Signing keys are never stored in this repository. Release builds are signed inside
+GitHub Actions from repository secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD).
