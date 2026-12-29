@@ -30,11 +30,11 @@
 
 | الرئيسية | المصحف | التفسير |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/01-home.png" width="230"> | <img src="docs/screenshots/02-mushaf.png" width="230"> | <img src="docs/screenshots/03-tafsir.png" width="230"> |
+| <img src="01-home.png" width="230"> | <img src="02-mushaf.png" width="230"> | <img src="03-tafsir.png" width="230"> |
 
 | الأطلس القرآني | عن التطبيق والإسناد |
 |:---:|:---:|
-| <img src="docs/screenshots/04-atlas.png" width="420"> | <img src="docs/screenshots/05-about.png" width="230"> |
+| <img src="04-atlas.png" width="420"> | <img src="05-about.png" width="230"> |
 
 </div>
 
@@ -128,23 +128,24 @@ keyPassword=********
 
 <br>
 
-## بنية المشروع · Project structure
+## بنية التطبيق · Architecture
+
+مستودع هذا المستودع يحتوي التوثيق والصور فقط. كود التطبيق في مستودع خاص، وهذا وصف بنيته:
 
 ```
-.
-├── www/                     # التطبيق نفسه (HTML/CSS/JS + البيانات)
-│   ├── index.html           # الشاشة الرئيسية (المدارات)
-│   ├── advanced.html        # المصحف والتفسير والأطلس (ملف واحد كبير)
-│   ├── app.css
-│   ├── js/                  # 14 ملف JS: home, mushaf, tafsir, atlas, core…
-│   ├── data/                # بيانات محلية: quran, tafsir, atlas, morphology…
-│   └── fonts/               # 11 خط عربي/قرآني
-├── android/                 # مشروع Capacitor الأندرويدي (لا يحتوي أي مفاتيح)
-├── docs/screenshots/        # لقطات الشاشة
-├── .github/workflows/       # بناء APK ونشره تلقائياً
-├── capacitor.config.json
-└── package.json
+www/                      # قلب التطبيق (HTML/CSS/JS + بيانات محلية)
+├── index.html            # الشاشة الرئيسية: المصحف في المركز والكواكب في مدارات
+├── advanced.html         # المصحف والتفسير والأطلس (ملف واحد كبير + فهرس كلمات مدمج)
+├── app.css               # التخطيط والحركات (موبايل + ديسكتوب)
+├── js/                   # 15 ملف: home, mushaf, tafsir, atlas, core, notice, feedback…
+├── data/                 # quran.json, tafsir/, countries-110m.json, morphology…
+└── fonts/                # 11 خط عربي وقرآني (حفص، ورش، قالون، الدوري، السوسي…)
+
+android/                  # مشروع Capacitor (بدون أي مفاتيح توقيع)
+.github/workflows/        # بناء APK موقّع ونشره تلقائياً
 ```
+
+كل بيانات التطبيق ملفات محلية تُقرأ من داخل الحزمة، ولا يوجد أي سيرفر خلفي.
 
 <br>
 
